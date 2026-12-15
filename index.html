@@ -1,108 +1,33 @@
-
-<!DOCTYPE html>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
 <html>
 <head>
-    <title>Attendance Checker</title>
-
-    <style>
-        /* General Styling */
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 30px;
-            text-align: center;
-        }
-
-        /* Heading */
-        h2 {
-            margin-bottom: 25px;
-        }
-
-        /* Input Fields */
-        label {
-            display: block;
-            margin-bottom: 5px;
-        }
-
-        input {
-            padding: 7px;
-            margin-bottom: 15px;
-            width: 200px;
-        }
-
-        /* Button */
-        button {
-            padding: 8px 15px;
-            cursor: pointer;
-        }
-
-        /* Result */
-        #result {
-            margin-top: 20px;
-            font-weight: bold;
-        }
-    </style>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 12.0px Arial; -webkit-text-stroke: #000000}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 12.0px Arial; -webkit-text-stroke: #000000; min-height: 14.0px}
+    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 11.0px 'Helvetica Neue'; color: #000000; color: rgba(0, 0, 0, 0.85); -webkit-text-stroke: rgba(0, 0, 0, 0.85)}
+    p.p5 {margin: 0.0px 0.0px 12.0px 0.0px; text-align: center; font: 12.0px Arial; -webkit-text-stroke: #000000; min-height: 14.0px}
+    p.p6 {margin: 0.0px 0.0px 12.0px 0.0px; text-align: center; font: 12.0px Arial; -webkit-text-stroke: #000000}
+    span.s1 {font-kerning: none}
+    span.s2 {font-kerning: none; background-color: #b3b3b3}
+  </style>
 </head>
-
 <body>
-
-    <h2>Student Attendance Checker</h2>
-
-    <label>Total Classes:</label>
-    <input type="number" id="total">
-
-    <label>Classes Attended:</label>
-    <input type="number" id="attended">
-
-    <br>
-
-    <button onclick="checkAttendance()">Check Attendance</button>
-
-    <p id="result"></p>
-
-    <script>
-        function checkAttendance() {
-
-            // Get input values
-            const total = Number(document.getElementById("total").value);
-            const attended = Number(document.getElementById("attended").value);
-            const result = document.getElementById("result");
-
-            // Check if inputs are empty
-            if (document.getElementById("total").value === "" ||
-                document.getElementById("attended").value === "") {
-
-                result.innerHTML = "Please enter both values";
-                result.style.color = "black";
-                return;
-            }
-
-            // Validate values
-            if (total <= 0 || attended < 0 || attended > total ||
-                !Number.isInteger(total) || !Number.isInteger(attended)) {
-
-                result.innerHTML = "Enter valid values";
-                result.style.color = "black";
-                return;
-            }
-
-            // Calculate attendance
-            const percent = (attended / total) * 100;
-
-            // Display eligibility
-            if (percent >= 75) {
-                result.innerHTML = "Attendance: " + percent.toFixed(2) +
-                    "%<br>Eligible for Examination";
-
-                result.style.color = "green";
-            } else {
-                result.innerHTML = "Attendance: " + percent.toFixed(2) +
-                    "%<br>Not Eligible for Examination";
-
-                result.style.color = "red";
-            }
-        }
-    </script>
-
+<h2 style="margin: 0.0px 0.0px 25.0px 0.0px; text-align: center; font: 18.0px Arial; -webkit-text-stroke: #000000"><span class="s1"><b>Student Attendance Checker</b></span></h2>
+<p class="p2"><span class="s1">Total Classes:</span></p>
+<p class="p2"><span class="s1">Classes Attended:</span></p>
+<p class="p3"><span class="s1"></span><br></p>
+<p class="p4"><span class="s2">Check Attendance</span></p>
+<p class="p5"><span class="s1"><b></b></span><br></p>
+<p class="p6"><span class="s1"><b>ITS A</b></span></p>
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: support@studentmanagement.com</p>
+    <p>Phone: +48 123 456 789</p>
+</section>
 </body>
 </html>
