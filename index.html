@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Checker</title>
+
+    <style>
+        /* General Styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 30px;
+            text-align: center;
+        }
+
+        /* Heading */
+        h2 {
+            margin-bottom: 25px;
+        }
+
+        /* Input Fields */
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input {
+            padding: 7px;
+            margin-bottom: 15px;
+            width: 200px;
+        }
+
+        /* Button */
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        /* Result */
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Student Attendance Checker</h2>
+
+    <label>Total Classes:</label>
+    <input type="number" id="total">
+
+    <label>Classes Attended:</label>
+    <input type="number" id="attended">
+
+    <br>
+
+    <button onclick="checkAttendance()">Check Attendance</button>
+
+    <p id="result"></p>
+
+    <script>
+        function checkAttendance() {
+
+            // Get input values
+            const total = Number(document.getElementById("total").value);
+            const attended = Number(document.getElementById("attended").value);
+            const result = document.getElementById("result");
+
+            // Check if inputs are empty
+            if (document.getElementById("total").value === "" ||
+                document.getElementById("attended").value === "") {
+
+                result.innerHTML = "Please enter both values";
+                result.style.color = "black";
+                return;
+            }
+
+            // Validate values
+            if (total <= 0 || attended < 0 || attended > total ||
+                !Number.isInteger(total) || !Number.isInteger(attended)) {
+
+                result.innerHTML = "Enter valid values";
+                result.style.color = "black";
+                return;
+            }
+
+            // Calculate attendance
+            const percent = (attended / total) * 100;
+
+            // Display eligibility
+            if (percent >= 75) {
+                result.innerHTML = "Attendance: " + percent.toFixed(2) +
+                    "%<br>Eligible for Examination";
+
+                result.style.color = "green";
+            } else {
+                result.innerHTML = "Attendance: " + percent.toFixed(2) +
+                    "%<br>Not Eligible for Examination";
+
+                result.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>
